@@ -1,0 +1,243 @@
+.onScreen {
+  position: relative;
+  width: 250px;
+  height: 400px;
+}
+
+:root {
+  --vanilla: #f0e4d0;
+  --chocolate: #553c13;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  height: 100vh;
+  margin: 0;
+  background-color: #f1a3e7;
+  font-family: "Josefin Sans";
+}
+
+.candle {
+  cursor: pointer;
+}
+
+.flame {
+  transform-origin: 50% 90%;
+  animation: flicker 0.3s infinite alternate;
+}
+
+.candlesHere {
+  position: absolute;
+  bottom: 45px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  z-index: 2;
+}
+
+.cake {
+  position: absolute;
+  bottom: 170px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.plate {
+  width: 270px;
+  height: 110px;
+  position: absolute;
+  bottom: -200px;
+  left: -10px;
+  background-color: #ccc;
+  border-radius: 50%;
+  box-shadow:
+    0 2px 0 #b3b3b3,
+    0 4px 0 #b3b3b3,
+    0 5px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cake > * {
+  position: absolute;
+}
+
+.layer {
+  position: absolute;
+  display: block;
+  width: 250px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: var(--chocolate);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.05),
+    0 4px 0 rgba(0, 0, 0, 0.08),
+    0 6px 0 rgba(0, 0, 0, 0.1),
+    0 8px 0 rgba(0, 0, 0, 0.12),
+    0 10px 0 rgba(0, 0, 0, 0.14),
+    0 12px 0 rgba(0, 0, 0, 0.16),
+    0 14px 0 rgba(0, 0, 0, 0.18),
+    0 16px 0 rgba(0, 0, 0, 0.2),
+    0 18px 0 rgba(0, 0, 0, 0.22),
+    0 20px 0 rgba(0, 0, 0, 0.24),
+    0 22px 0 rgba(0, 0, 0, 0.26),
+    0 24px 0 rgba(0, 0, 0, 0.28),
+    0 26px 0 rgba(0, 0, 0, 0.3),
+    0 28px 0 rgba(0, 0, 0, 0.32),
+    0 30px 0 rgba(0, 0, 0, 0.34);
+}
+
+.layer-top {
+  top: 0px;
+}
+.layer-middle {
+  top: 33px;
+}
+.layer-bottom {
+  top: 66px;
+}
+
+.icing {
+  left: 1px;
+  background-color: var(--vanilla);
+  width: 248px;
+  height: 93px;
+  border-radius: 50%;
+}
+
+.icing::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  bottom: 6px;
+  left: 5px;
+  background-color: #f6ead9;
+  box-shadow:
+    0 0 4px rgba(240, 228, 208, 0.8),
+    0 0 4px rgba(240, 228, 208, 0.8),
+    0 0 4px rgba(240, 228, 208, 0.8);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.drip {
+  display: block;
+  width: 50px;
+  height: 60px;
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 25px;
+  background-color: var(--vanilla);
+}
+
+.drip1 {
+  top: 53px;
+  left: 5px;
+  transform: skewY(15deg);
+  height: 48px;
+  width: 40px;
+}
+
+.drip2 {
+  top: 69px;
+  left: 181px;
+  transform: skewY(-15deg);
+}
+
+.drip3 {
+  top: 54px;
+  left: 90px;
+  width: 80px;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+.confetti-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  background: var(--confetti-color, red);
+  opacity: 0.9;
+  animation: confetti-fall var(--fall-duration, 4s) linear infinite;
+}
+
+.confetti-piece:nth-child(1) {
+  left: 10%;
+  --confetti-color: #ff6347;
+  --fall-duration: 3s;
+}
+.confetti-piece:nth-child(2) {
+  left: 25%;
+  --confetti-color: #ffa500;
+  --fall-duration: 5s;
+}
+.confetti-piece:nth-child(3) {
+  left: 40%;
+  --confetti-color: #32cd32;
+  --fall-duration: 4.5s;
+}
+.confetti-piece:nth-child(4) {
+  left: 60%;
+  --confetti-color: #1e90ff;
+  --fall-duration: 3.5s;
+}
+.confetti-piece:nth-child(5) {
+  left: 80%;
+  --confetti-color: #ff69b4;
+  --fall-duration: 6s;
+}
+
+.letter {
+  display: flex;
+  width: 300px;
+  height: 150px;
+  background: #ecdbbc;
+  position: fixed;
+  bottom: -400px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scaleY(1) translateY(0);
+  }
+  100% {
+    transform: scaleY(0.9) translateY(2px);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes mymove {
+  from {
+    top: -400px;
+  }
+  to {
+    top: 8%;
+  }
+}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Melissa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Josefin Sans"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="cake.png" />
+  </head>
+  <body>
+    <div class="onScreen">
+      <div class="candlesHere">
+        <!--candle 1 -->
+        <svg class="candle" width="50" height="200" viewBox="0 0 100 400">
+          <defs>
+            <pattern
+              id="stripePattern1"
+              patternUnits="userSpaceOnUse"
+              width="20"
+              height="20"
+              patternTransform="rotate(45)"
+            >
+              <rect width="20" height="20" fill="white" />
+              <rect width="10" height="20" fill="red" />
+            </pattern>
+          </defs>
+          <rect
+            x="35"
+            y="150"
+            width="30"
+            height="250"
+            fill="url(#stripePattern1)"
+          />
+
+          <g class="flame" style="display: none">
+            <path d="M50 20 Q70 60 50 100 Q30 60 50 20" fill="#FFA500" />
+            <path d="M50 40 Q65 70 50 90 Q35 70 50 40" fill="#FFD700" />
+          </g>
+          <circle
+            class="puff"
+            cx="50"
+            cy="60"
+            r="5"
+            fill="rgba(255,255,255,0.7)"
+            opacity="0"
+          >
+            <animate
+              class="puffExpand"
+              attributeName="r"
+              from="5"
+              to="50"
+              dur="1s"
+              begin="indefinite"
+            />
+            <animate
+              class="puffFade"
+              attributeName="opacity"
+              from="0.7"
+              to="0"
+              dur="1s"
+              begin="indefinite"
+            />
+          </circle>
+        </svg>
+
+        <!--candle 2-->
+        <svg class="candle" width="50" height="300" viewBox="0 0 100 400">
+          <defs>
+            <pattern
+              id="stripePattern2"
+              patternUnits="userSpaceOnUse"
+              width="20"
+              height="20"
+              patternTransform="rotate(45)"
+            >
+              <rect width="20" height="20" fill="white" />
+              <rect width="10" height="20" fill="red" />
+            </pattern>
+          </defs>
+          <rect
+            x="35"
+            y="150"
+            width="30"
+            height="250"
+            fill="url(#stripePattern2)"
+          />
+          <g class="flame" style="display: none">
+            <path d="M50 20 Q70 60 50 100 Q30 60 50 20" fill="#FFA500" />
+            <path d="M50 40 Q65 70 50 90 Q35 70 50 40" fill="#FFD700" />
+          </g>
+          <circle
+            class="puff"
+            cx="50"
+            cy="60"
+            r="5"
+            fill="rgba(255,255,255,0.7)"
+            opacity="0"
+          >
+            <animate
+              class="puffExpand"
+              attributeName="r"
+              from="5"
+              to="50"
+              dur="1s"
+              begin="indefinite"
+            />
+            <animate
+              class="puffFade"
+              attributeName="opacity"
+              from="0.7"
+              to="0"
+              dur="1s"
+              begin="indefinite"
+            />
+          </circle>
+        </svg>
+
+        <!--candle 3-->
+        <svg class="candle" width="50" height="200" viewBox="0 0 100 400">
+          <defs>
+            <pattern
+              id="stripePattern3"
+              patternUnits="userSpaceOnUse"
+              width="20"
+              height="20"
+              patternTransform="rotate(45)"
+            >
+              <rect width="20" height="20" fill="white" />
+              <rect width="10" height="20" fill="red" />
+            </pattern>
+          </defs>
+          <rect
+            x="35"
+            y="150"
+            width="30"
+            height="250"
+            fill="url(#stripePattern3)"
+          />
+          <g class="flame" style="display: none">
+            <path d="M50 20 Q70 60 50 100 Q30 60 50 20" fill="#FFA500" />
+            <path d="M50 40 Q65 70 50 90 Q35 70 50 40" fill="#FFD700" />
+          </g>
+          <circle
+            class="puff"
+            cx="50"
+            cy="60"
+            r="5"
+            fill="rgba(255,255,255,0.7)"
+            opacity="0"
+          >
+            <animate
+              class="puffExpand"
+              attributeName="r"
+              from="5"
+              to="50"
+              dur="1s"
+              begin="indefinite"
+            />
+            <animate
+              class="puffFade"
+              attributeName="opacity"
+              from="0.7"
+              to="0"
+              dur="1s"
+              begin="indefinite"
+            />
+          </circle>
+        </svg>
+      </div>
+
+      <div id="instruction" style="text-align: center; color: rgb(99, 99, 99)">
+        light the candles!
+      </div>
+
+      <!--cake-->
+
+      <div class="cake">
+        <div class="plate"></div>
+        <div class="layer layer-bottom"></div>
+        <div class="layer layer-middle"></div>
+        <div class="layer layer-top"></div>
+        <div class="icing"></div>
+        <div class="drip drip1"></div>
+        <div class="drip drip2"></div>
+        <div class="drip drip3"></div>
+      </div>
+
+      <div class="confetti-wrapper"></div>
+
+      <audio
+        id="message"
+        src="testaudio.mp3"
+        style="display: none"
+        autoplay
+      ></audio>
+
+      <div class="letter">
+        Happy Birthday Melissa!! I am so grateful that we continue to venture
+        into our 20s together. You are a special gift to my life being the
+        wonderful person you are. I wish you all the best and hope that 24
+        treats you right.
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
